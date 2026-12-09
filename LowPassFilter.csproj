@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LowPassFilter</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms 介面專案 LowPassStudio 有自己的 Main，不能被主控台專案一起編譯 -->
+    <Compile Remove="LowPassStudio/**" />
+  </ItemGroup>
+
+</Project>

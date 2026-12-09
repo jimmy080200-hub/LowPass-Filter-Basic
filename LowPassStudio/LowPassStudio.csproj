@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LowPassStudio</RootNamespace>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <!-- 允許在非 Windows 的機器上編譯（執行仍需 Windows） -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- 共用核心演算法：直接連結上一層的原始檔，不複製一份 -->
+  <ItemGroup>
+    <Compile Include="..\Fft2D.cs" Link="Core\Fft2D.cs" />
+    <Compile Include="..\LowPassFilter.cs" Link="Core\LowPassFilter.cs" />
+    <Compile Include="..\FrequencyAnalysis.cs" Link="Core\FrequencyAnalysis.cs" />
+    <Compile Include="..\ImageIO.cs" Link="Core\ImageIO.cs" />
+    <Compile Include="..\ColorFilter.cs" Link="Core\ColorFilter.cs" />
+    <Compile Include="..\FilterEngine.cs" Link="Core\FilterEngine.cs" />
+  </ItemGroup>
+
+</Project>
